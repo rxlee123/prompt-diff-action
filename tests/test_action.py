@@ -307,5 +307,5 @@ def test_action_yml_contract():
     text = (EXAMPLES.parent / 'action.yml').read_text()
     for key in ['schema-file:', 'baseline-file:', 'candidate-file:', 'fail-on-regression:',
                 'status:', 'schema-errors:', 'regressions-count:', 'report-path:',
-                'icon: git-compare', 'color: indigo', "python-version: '3.12'"]:
+                'icon: git-branch', 'color: purple', "python-version: '3.12'"]:
         assert key in text

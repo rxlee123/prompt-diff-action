@@ -2,8 +2,8 @@ name: Prompt Diff Structured Output Gate
 description: Fail CI when LLM structured outputs break a JSON Schema contract or drift from a baseline.
 author: RannyX
 branding:
-  icon: git-compare
-  color: indigo
+  icon: git-branch
+  color: purple
 inputs:
   schema-file:
     description: Strict JSON Schema subset the outputs must satisfy
