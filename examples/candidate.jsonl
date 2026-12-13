@@ -1,0 +1,3 @@
+{"ticket_id": "T-101", "category": "billing", "priority": 2, "confidence": 0.93, "tags": ["refund"], "escalate": false}
+{"ticket_id": "T-102", "category": "other", "priority": "high", "confidence": 0.8, "tags": ["login"], "escalate": true}
+{"ticket_id": "T-103", "category": "feature", "priority": 4, "tags": [], "escalate": false, "reason": "roadmap"}

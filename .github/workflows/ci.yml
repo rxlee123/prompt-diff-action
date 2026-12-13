@@ -1,0 +1,50 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest && python -m pytest -q
+      - uses: ./
+        id: clean
+        with:
+          schema-file: examples/schema.json
+          baseline-file: examples/baseline.jsonl
+          candidate-file: examples/baseline.jsonl
+      - uses: ./
+        id: advisory
+        with:
+          schema-file: examples/schema.json
+          baseline-file: examples/baseline.jsonl
+          candidate-file: examples/candidate.jsonl
+          fail-on-regression: 'false'
+      - uses: ./
+        id: blocking
+        continue-on-error: true
+        with:
+          schema-file: examples/schema.json
+          baseline-file: examples/baseline.jsonl
+          candidate-file: examples/candidate.jsonl
+      - name: Check composite outputs
+        env:
+          CLEAN: ${{ steps.clean.outputs.status }}
+          CLEAN_REG: ${{ steps.clean.outputs.regressions-count }}
+          STATUS: ${{ steps.advisory.outputs.status }}
+          ERRORS: ${{ steps.advisory.outputs.schema-errors }}
+          REGRESSIONS: ${{ steps.advisory.outputs.regressions-count }}
+          REPORT: ${{ steps.advisory.outputs.report-path }}
+          BLOCKING: ${{ steps.blocking.outcome }}
+        run: |
+          test "$CLEAN" = pass
+          test "$CLEAN_REG" = 0
+          test "$STATUS" = fail
+          test "$ERRORS" = 2
+          test "$REGRESSIONS" = 5
+          test -s "$REPORT"
+          test "$BLOCKING" = failure

@@ -1,0 +1,48 @@
+name: Prompt Diff Structured Output Gate
+description: Fail CI when LLM structured outputs break a JSON Schema contract or drift from a baseline.
+author: RannyX
+branding:
+  icon: git-compare
+  color: indigo
+inputs:
+  schema-file:
+    description: Strict JSON Schema subset the outputs must satisfy
+    required: true
+  baseline-file:
+    description: Baseline outputs (JSON value, JSON array or JSONL)
+    required: true
+  candidate-file:
+    description: Candidate outputs in the same order as the baseline
+    required: true
+  fail-on-regression:
+    description: Fail the step when any regression or candidate schema error is found
+    default: 'true'
+outputs:
+  status:
+    description: pass or fail
+    value: ${{ steps.diff.outputs.status }}
+  schema-errors:
+    description: Number of candidate schema violations
+    value: ${{ steps.diff.outputs.schema-errors }}
+  regressions-count:
+    description: Number of field-level regressions versus the baseline
+    value: ${{ steps.diff.outputs.regressions-count }}
+  report-path:
+    description: Workspace-relative JSON report path
+    value: ${{ steps.diff.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - id: diff
+      shell: bash
+      env:
+        SCHEMA: ${{ inputs.schema-file }}
+        BASELINE: ${{ inputs.baseline-file }}
+        CANDIDATE: ${{ inputs.candidate-file }}
+        FAIL: ${{ inputs.fail-on-regression }}
+      run: |
+        python -I "$GITHUB_ACTION_PATH/src/prompt_diff_action.py" \
+          --fail-on-regression="$FAIL" -- "$SCHEMA" "$BASELINE" "$CANDIDATE"
