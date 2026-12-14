@@ -103,14 +103,14 @@ Install `pytest` in a virtual environment and run `python -m pytest -q`. CI also
 
 - [prompt-diff-core](https://github.com/rxlee123/prompt-diff-core): the same contract validator as a Python library and CLI.
 - [RannyX tools](https://rxlee123.github.io/): other MIT GitHub Actions and engineering guides.
-- [RannyX Complete AI Agent & MCP Engineering Suite — $39](https://rxlee3.gumroad.com/l/qklfjg): optional paid kits. Not needed to use this action.
+- The optional [$39 5-in-1 Pro Suite](https://rxlee3.gumroad.com/l/qklfjg) includes AgentEval CI, LLM Cost Guard, RAG Eval, MCP Guard & Eval, and MCP Server Starter Kit. This action is free.
 
 ## RannyX tools, servers & services
 
-Try [Prompt Diff Sandbox](https://rxlee123.github.io/tools/prompt-diff-sandbox.html) or browse the [full seven-tool directory](https://rxlee123.github.io/tools/) — free browser tools with no CDN dependencies.
+Try the interactive [Prompt Diff Sandbox](https://rxlee123.github.io/tools/prompt-diff-sandbox.html) or browse the [full seven-tool directory](https://rxlee123.github.io/tools/) — free browser tools with no CDN dependencies.
 
 Related live Official MCP Registry / GHCR Docker servers: [agent-ci-mcp-server](https://github.com/rxlee123/agent-ci-mcp-server) (`io.github.rxlee123/agent-ci-mcp-server`, `ghcr.io/rxlee123/agent-ci-mcp-server`), [mcp-guard-mcp-server](https://github.com/rxlee123/mcp-guard-mcp-server) (`io.github.rxlee123/mcp-guard-mcp-server`, `ghcr.io/rxlee123/mcp-guard-mcp-server`), and [rag-eval-mcp-server](https://github.com/rxlee123/rag-eval-mcp-server) (`io.github.rxlee123/rag-eval-mcp-server`, `ghcr.io/rxlee123/rag-eval-mcp-server`).
 
-[RannyX Engineering Studio fixed-scope services](https://rxlee123.github.io/#services) · PromptDiff & Structured Output CI Guard Pro Kit ($19) · [Complete 5-in-1 Suite ($39)](https://rxlee3.gumroad.com/l/qklfjg).
+[RannyX Engineering Studio fixed-scope services](https://rxlee123.github.io/#services).
 
 <!-- RannyX ecosystem links -->
