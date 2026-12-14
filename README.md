@@ -105,7 +105,8 @@ Install `pytest` in a virtual environment and run `python -m pytest -q`. CI also
 
 - [prompt-diff-core](https://github.com/rxlee123/prompt-diff-core): the same contract validator as a Python library and CLI.
 - [RannyX tools](https://rxlee123.github.io/): other MIT GitHub Actions and engineering guides.
-- The optional [$39 5-in-1 Pro Suite](https://rxlee3.gumroad.com/l/qklfjg) includes AgentEval CI, LLM Cost Guard, RAG Eval, MCP Guard & Eval, and MCP Server Starter Kit. This action is free.
+- This action is free. To compare saved outputs by case ID and share an offline HTML scorecard, get the [PromptDiff Pro Kit — $19](https://rxlee3.gumroad.com/l/xeobr).
+- The [7-in-1 All-Access Suite — $49](https://rxlee3.gumroad.com/l/memccg) includes PromptDiff and AgentTrace alongside the five kits in the [$39 5-in-1 Pro Suite](https://rxlee3.gumroad.com/l/qklfjg).
 
 ## RannyX tools, servers & services
 
