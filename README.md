@@ -12,6 +12,8 @@ python3 src/prompt_diff_action.py examples/schema.json examples/baseline.jsonl e
 
 The example candidate flips one ticket from `bug` to `other`, returns `"high"` for an integer `priority`, drops `confidence` and adds an undeclared `reason` key. The command prints a Markdown report, writes `prompt-diff-report.json` and exits 1. Add `--fail-on-regression=false` for advisory mode.
 
+Before running CI, compare prompt versions and copy a Markdown PR summary with the free offline [LLM Prompt Diff & Regression Checker](https://rxlee123.github.io/tools/prompt-diff-checker.html).
+
 ## GitHub Actions
 
 Save as `.github/workflows/prompt-diff.yml`. Commit the files at these paths, or generate the candidate in an earlier step.
@@ -107,7 +109,7 @@ Install `pytest` in a virtual environment and run `python -m pytest -q`. CI also
 
 ## RannyX tools, servers & services
 
-Try the interactive [Prompt Diff Sandbox](https://rxlee123.github.io/tools/prompt-diff-sandbox.html) or browse the [full seven-tool directory](https://rxlee123.github.io/tools/) — free browser tools with no CDN dependencies.
+Try the interactive [Prompt Diff Sandbox](https://rxlee123.github.io/tools/prompt-diff-sandbox.html) or browse the [full tool directory](https://rxlee123.github.io/tools/) — free browser tools with no CDN dependencies.
 
 Paired MCP server: [prompt-diff-mcp-server](https://github.com/rxlee123/prompt-diff-mcp-server) · Official MCP Registry ID: `io.github.rxlee123/prompt-diff-mcp-server`.
 
