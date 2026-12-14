@@ -14,6 +14,8 @@ The example candidate flips one ticket from `bug` to `other`, returns `"high"` f
 
 Before running CI, compare prompt versions and copy a Markdown PR summary with the free offline [LLM Prompt Diff & Regression Checker](https://rxlee123.github.io/tools/prompt-diff-checker.html).
 
+Check your schema before generating candidate outputs with the [Structured Output Schema Checker](https://rxlee123.github.io/tools/structured-output-schema-checker.html) or the Python CLI [`json_schema_compat_lint.py`](https://gist.github.com/rxlee123/b2b9a0dd19c0bb231c006f6e4efb915e).
+
 ## GitHub Actions
 
 Save as `.github/workflows/prompt-diff.yml`. Commit the files at these paths, or generate the candidate in an earlier step.
